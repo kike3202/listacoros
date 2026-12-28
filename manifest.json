@@ -1,0 +1,9 @@
+{
+  "name": "Coros de Alabanza",
+  "short_name": "Coros",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#312e81",
+  "icons": []
+}
