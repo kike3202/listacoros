@@ -1,0 +1,278 @@
+/* === style block 1 === */
+html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { transition: background-color 0.25s ease, color 0.25s ease; }
+
+        .chord-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            line-height: 1.5;
+            margin-bottom: 0.45em;
+        }
+        .chord-pair {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-right: 0.15em;
+            white-space: pre-wrap;
+        }
+        .chord-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.8em;
+            line-height: 1.15;
+            min-height: 1.15em;
+            padding-right: 0.35em;
+            user-select: none;
+        }
+        .lyrics-text {
+            line-height: 1.4;
+        }
+    
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateX(24px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        .cda-toast {
+            animation: toastSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .cda-btn-action {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .cda-btn-action:active {
+            transform: scale(0.97);
+        }
+
+/* === style block 2 (id=offline-fallback-styles) === */
+:root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --brand: #312e81;
+        --gold: #eab308;
+      }
+      html.dark {
+        --bg: #020617;
+        --card: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      button, input, select, textarea {
+        font-family: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .hidden { display: none !important; }
+
+/* === style block 3 (id=responsive-layout-v25-fix) === */
+header, .app-header, [data-header] {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .cda-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .cda-header-title {
+        min-width: 0;
+        flex: 1 1 220px;
+      }
+      .cda-categories-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 0.25rem;
+        scrollbar-width: none;
+      }
+      .cda-categories-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .cda-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 100%;
+      }
+      .cda-card-footer select {
+        max-width: 100%;
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 640px) {
+        .cda-catalog-header {
+          flex-direction: column;
+          align-items: flex-start !important;
+          gap: 0.5rem;
+        }
+      }
+
+/* === style block 4 (id=sidebar-fix-v26) === */
+/* Ensure sidebar is visible on desktop and properly positioned on mobile */
+      aside, #sidebar, .sidebar, [data-sidebar] {
+        box-sizing: border-box;
+      }
+      @media (min-width: 768px) {
+        aside, #sidebar, .sidebar, [data-sidebar] {
+          display: flex !important;
+          flex-direction: column;
+          position: sticky !important;
+          top: 0;
+          height: 100vh;
+          width: 16rem;
+          min-width: 16rem;
+          flex-shrink: 0;
+          transform: none !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          z-index: 30;
+        }
+      }
+      @media (max-width: 767px) {
+        aside.open, #sidebar.open, .sidebar.open, [data-sidebar].open {
+          display: flex !important;
+          position: fixed !important;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: 17rem;
+          max-width: 85vw;
+          transform: translateX(0) !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          z-index: 50;
+        }
+      }
+      /* Keep main content from pushing sidebar off-screen */
+      main, .main-content, #mainContent {
+        min-width: 0;
+        flex: 1 1 auto;
+        max-width: 100%;
+      }
+
+/* === style block 5 (id=responsive-v27-fix) === */
+html, body {
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+      /* Prevent flex/grid children from overflowing horizontally */
+      .min-w-0 { min-width: 0; }
+
+      /* Sidebar layout: clean desktop rail, slide-over drawer on mobile */
+      @media (min-width: 768px) {
+        aside, #sidebar {
+          display: flex !important;
+          flex-direction: column;
+          position: sticky !important;
+          top: 0;
+          height: 100vh;
+          width: 16rem !important;
+          min-width: 16rem !important;
+          max-width: 16rem !important;
+          flex-shrink: 0 !important;
+          transform: none !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          z-index: 30;
+        }
+      }
+      @media (max-width: 767px) {
+        aside, #sidebar {
+          position: fixed !important;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: 17rem !important;
+          max-width: 85vw !important;
+          z-index: 50;
+          transition: transform 0.2s ease;
+        }
+        aside:not(.open), #sidebar:not(.open) {
+          transform: translateX(-100%) !important;
+        }
+        aside.open, #sidebar.open {
+          display: flex !important;
+          transform: translateX(0) !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+      }
+
+      /* Header responsive alignment */
+      header {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .cda-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+      }
+      .cda-header-title {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      /* Category chips row: horizontal scroll without clipping parent */
+      .cda-categories-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        width: 100%;
+        padding-bottom: 0.25rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .cda-categories-bar::-webkit-scrollbar { display: none; }
+      .cda-categories-bar > * { flex-shrink: 0; }
+
+      /* Cards grid & footer */
+      main, #mainContent {
+        min-width: 0;
+        flex: 1 1 0%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      article {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .cda-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 100%;
+      }
+      .cda-card-footer select {
+        max-width: 100%;
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
